@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil NMPH - PT. TPS</title>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            padding: 10px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 8px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 16px;
+            margin: 0;
+        }
+        
+        .output-section {
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .output-box {
+            position: relative;
+            width: 100%;
+            max-width: 750px;
+            height: 450px;
+            margin: 0 auto;
+            background-image: url('1760466027739.jpg');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            /* Optimasi kualitas gambar */
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+            image-rendering: pixelated;
+            -ms-interpolation-mode: nearest-neighbor;
+        }
+        
+        .output-content {
+            position: absolute;
+            bottom: 45px;
+            right: 45px;
+            width: 180px;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.2);
+            text-align: center;
+            backdrop-filter: blur(2px);
+        }
+        
+        /* Desktop styles */
+        .data-title {
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+        
+        .output-name {
+            font-size: 11px;
+            font-weight: bold;
+            color: #4a235a;
+            text-decoration: underline;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .nmph-value {
+            font-size: 10px;
+            color: black;
+            margin-bottom: 3px;
+            text-align: left;
+        }
+        
+        .average-title {
+            font-size: 11px;
+            font-weight: bold;
+            color: #c0392b;
+            text-align: center;
+            margin-top: 10px;
+            margin-bottom: 3px;
+        }
+        
+        .average-value {
+            font-size: 11px;
+            font-weight: bold;
+            color: #c0392b;
+            text-align: center;
+        }
+        
+        .download-btn {
+            display: block;
+            width: 200px;
+            margin: 25px auto 0;
+            padding: 12px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .download-btn:hover {
+            background-color: #219653;
+        }
+        
+        /* Mobile styles */
+        @media (max-width: 768px) {
+            body {
+                padding: 5px;
+            }
+            
+            .output-box {
+                height: 350px;
+                max-width: 95%;
+                /* Optimasi khusus mobile */
+                background-size: 100% 100%;
+                image-rendering: -webkit-optimize-contrast;
+                image-rendering: crisp-edges;
+            }
+            
+            .output-content {
+                width: 150px;
+                bottom: 30px;
+                right: 25px;
+                padding: 8px;
+            }
+            
+            .data-title {
+                font-size: 11px;
+                margin-bottom: 5px;
+            }
+            
+            .output-name {
+                font-size: 10px;
+                margin-bottom: 8px;
+            }
+            
+            .nmph-value {
+                font-size: 9px;
+                margin-bottom: 2px;
+            }
+            
+            .average-title {
+                font-size: 10px;
+                margin-top: 8px;
+                margin-bottom: 2px;
+            }
+            
+            .average-value {
+                font-size: 10px;
+            }
+            
+            .download-btn {
+                width: 180px;
+                margin: 20px auto 0;
+                padding: 10px;
+                font-size: 14px;
+            }
+            
+            .header h1 {
+                font-size: 14px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .output-box {
+                height: 300px;
+                /* Lebih agresif untuk mobile kecil */
+                background-size: 110% 110%;
+                background-position: center center;
+            }
+            
+            .output-content {
+                width: 130px;
+                bottom: 25px;
+                right: 20px;
+                padding: 6px;
+            }
+            
+            .data-title {
+                font-size: 10px;
+            }
+            
+            .output-name {
+                font-size: 9px;
+            }
+            
+            .nmph-value {
+                font-size: 8px;
+            }
+            
+            .average-title {
+                font-size: 9px;
+            }
+            
+            .average-value {
+                font-size: 9px;
+            }
+        }
+
+        /* High DPI screens */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .output-box {
+                background-image: url('1760466027739.jpg');
+                background-size: contain;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>HASIL PERHITUNGAN NMPH</h1>
+        </div>
+        
+        <div class="output-section">
+            <!-- Preload gambar untuk kualitas lebih baik -->
+            <img src="1760466027739.jpg" style="display: none;" alt="preload" onload="initOutput()">
+            
+            <div class="output-box" id="outputBox">
+                <div class="output-content" id="outputContent">
+                    <div class="data-title">DATA NMPH</div>
+                    <div class="output-name" id="outputNama">-</div>
+                    <div class="nmph-value" id="outputJuli">NMPH Juli : -</div>
+                    <div class="nmph-value" id="outputAgustus">NMPH Agustus : -</div>
+                    <div class="nmph-value" id="outputSeptember">NMPH September : -</div>
+                    <div class="average-title">Hasil rata-rata NMPH :</div>
+                    <div class="average-value" id="outputRataRata">-</div>
+                </div>
+            </div>
+            
+            <button class="download-btn" onclick="unduhHasil()">Unduh Hasil (JPEG)</button>
+        </div>
+    </div>
+
+    <script>
+        // Preload dan optimasi gambar
+        function initOutput() {
+            console.log('Gambar berhasil dimuat dengan kualitas optimal');
+        }
+
+        // Ambil parameter dari URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const nama = urlParams.get('nama');
+        const juli = parseFloat(urlParams.get('juli'));
+        const agustus = parseFloat(urlParams.get('agustus'));
+        const september = parseFloat(urlParams.get('september'));
+
+        // Hitung rata-rata
+        const rataRata = (juli + agustus + september) / 3;
+
+        // Tampilkan hasil setelah gambar siap
+        window.addEventListener('load', function() {
+            document.getElementById('outputNama').textContent = nama;
+            document.getElementById('outputJuli').textContent = `NMPH Juli : ${juli}`;
+            document.getElementById('outputAgustus').textContent = `NMPH Agustus : ${agustus}`;
+            document.getElementById('outputSeptember').textContent = `NMPH September : ${september}`;
+            document.getElementById('outputRataRata').textContent = rataRata.toFixed(2);
+        });
+
+        function unduhHasil() {
+            // Tampilkan pesan loading
+            const btn = document.querySelector('.download-btn');
+            const originalText = btn.textContent;
+            btn.textContent = 'Mengunduh...';
+            btn.disabled = true;
+
+            // Optimasi untuk mobile vs desktop
+            const isMobile = window.innerWidth <= 768;
+            const scale = isMobile ? 4 : 3; // Scale lebih tinggi untuk mobile
+
+            // Gunakan html2canvas untuk menangkap output sebagai gambar
+            html2canvas(document.getElementById('outputBox'), {
+                scale: scale,
+                useCORS: true,
+                logging: false,
+                backgroundColor: null,
+                allowTaint: true,
+                // Optimasi kualitas
+                quality: 1,
+                onclone: function(clonedDoc) {
+                    // Pastikan gambar terlihat di clone
+                    const clonedBox = clonedDoc.getElementById('outputBox');
+                    if (clonedBox) {
+                        clonedBox.style.backgroundSize = 'contain';
+                        clonedBox.style.imageRendering = 'crisp-edges';
+                    }
+                }
+            }).then(function(canvas) {
+                // Konversi canvas ke data URL dengan kualitas maksimal
+                const imageData = canvas.toDataURL('image/jpeg', 1.0);
+                
+                // Buat elemen link untuk mengunduh
+                const link = document.createElement('a');
+                link.download = `hasil_nmph_${nama.replace(/\s+/g, '_')}.jpg`;
+                link.href = imageData;
+                
+                // Trigger download
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                // Kembalikan tombol ke keadaan semula
+                btn.textContent = originalText;
+                btn.disabled = false;
+                
+                // Tampilkan pesan sukses
+                alert('File berhasil diunduh!');
+            }).catch(function(error) {
+                console.error('Error generating image:', error);
+                alert('Terjadi kesalahan saat mengunduh. Silakan coba lagi.');
+                
+                // Kembalikan tombol ke keadaan semula
+                btn.textContent = originalText;
+                btn.disabled = false;
+            });
+        }
+
+        // Force redraw untuk kualitas gambar lebih baik
+        setTimeout(function() {
+            const outputBox = document.getElementById('outputBox');
+            outputBox.style.display = 'none';
+            outputBox.offsetHeight; // Trigger reflow
+            outputBox.style.display = 'block';
+        }, 100);
+    </script>
+</body>
+</html>
