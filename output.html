@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Output Rata-rata NMPH</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #3498db, #2ecc71, #8e44ad);
+        }
+        
+        .output-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-align: center;
+            text-transform: uppercase;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .output-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            border-radius: 3px;
+        }
+        
+        .operator-name {
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: underline;
+            margin-bottom: 30px;
+            text-align: center;
+            text-transform: uppercase;
+            padding: 15px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 10px;
+            border: 2px solid #e1e8ed;
+        }
+        
+        .nmph-values {
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .nmph-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e1e8ed;
+        }
+        
+        .nmph-label {
+            font-weight: 600;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .nmph-value {
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+        
+        .average-result {
+            font-size: 20px;
+            font-weight: bold;
+            color: #8e44ad;
+            margin: 30px 0 15px;
+            text-align: center;
+        }
+        
+        .result-value {
+            font-size: 28px;
+            font-weight: bold;
+            text-decoration: underline;
+            color: #8e44ad;
+            margin-bottom: 30px;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f5ff 0%, #e8e2ff 100%);
+            border-radius: 10px;
+            border: 2px solid #8e44ad;
+        }
+        
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(52, 152, 219, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .output-title {
+                font-size: 20px;
+            }
+            
+            .operator-name {
+                font-size: 18px;
+            }
+            
+            .result-value {
+                font-size: 22px;
+            }
+            
+            .nmph-values {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="output-title">Data rata-rata NMPH TW 3 Operator CC Grup A TPS</div>
+        
+        <div class="operator-name" id="output-operator-name">-</div>
+        
+        <div class="nmph-values">
+            <div class="nmph-item">
+                <div class="nmph-label">NMPH Juli</div>
+                <div class="nmph-value" id="output-nmph-juli">-</div>
+            </div>
+            <div class="nmph-item">
+                <div class="nmph-label">NMPH Agustus</div>
+                <div class="nmph-value" id="output-nmph-agustus">-</div>
+            </div>
+            <div class="nmph-item">
+                <div class="nmph-label">NMPH September</div>
+                <div class="nmph-value" id="output-nmph-september">-</div>
+            </div>
+        </div>
+        
+        <div class="average-result">Hasil Rata-rata NMPH:</div>
+        <div class="result-value" id="output-average">-</div>
+        
+        <div style="height: 40px;"></div>
+        
+        <div class="button-group">
+            <button id="download-btn" class="btn">Unduh PDF</button>
+        </div>
+    </div>
+
+    <script>
+        // Ambil data dari sessionStorage
+        const operatorName = sessionStorage.getItem('operatorName');
+        const nmphJuli = sessionStorage.getItem('nmphJuli');
+        const nmphAgustus = sessionStorage.getItem('nmphAgustus');
+        const nmphSeptember = sessionStorage.getItem('nmphSeptember');
+        const average = sessionStorage.getItem('average');
+
+        // Tampilkan data di halaman output
+        document.getElementById('output-operator-name').textContent = operatorName;
+        document.getElementById('output-nmph-juli').textContent = nmphJuli;
+        document.getElementById('output-nmph-agustus').textContent = nmphAgustus;
+        document.getElementById('output-nmph-september').textContent = nmphSeptember;
+        document.getElementById('output-average').textContent = average;
+
+        // Fungsi untuk mengunduh PDF
+        document.getElementById('download-btn').addEventListener('click', function() {
+            // Membuat PDF dengan jsPDF
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Judul
+            doc.setFontSize(18);
+            doc.setFont(undefined, 'bold');
+            doc.text("DATA RATA-RATA NMPH TW 3 OPERATOR CC GRUP A TPS", 105, 20, { align: 'center' });
+            
+            // Garis bawah judul
+            doc.setLineWidth(0.5);
+            doc.line(20, 25, 190, 25);
+            
+            // Nama Operator
+            doc.setFontSize(16);
+            doc.text(`NAMA OPERATOR: ${operatorName}`, 105, 40, { align: 'center' });
+            
+            // Data NMPH
+            doc.setFontSize(12);
+            doc.setFont(undefined, 'normal');
+            doc.text(`NMPH JULI: ${nmphJuli}`, 20, 60);
+            doc.text(`NMPH AGUSTUS: ${nmphAgustus}`, 20, 70);
+            doc.text(`NMPH SEPTEMBER: ${nmphSeptember}`, 20, 80);
+            
+            // Hasil Rata-rata
+            doc.setFontSize(14);
+            doc.setFont(undefined, 'bold');
+            doc.text("HASIL RATA-RATA NMPH:", 105, 100, { align: 'center' });
+            
+            doc.setFontSize(20);
+            doc.setTextColor(142, 68, 173); // Warna ungu
+            doc.text(average, 105, 115, { 
+                align: 'center',
+                decoration: 'underline' // Garis bawah untuk hasil rata-rata
+            });
+            
+            // Tombol Lihat Lampiran dalam PDF
+            doc.setFontSize(12);
+            doc.setTextColor(255, 255, 255);
+            doc.setFillColor(52, 152, 219); // Warna biru untuk tombol
+            doc.roundedRect(70, 135, 70, 15, 3, 3, 'F'); // Membuat tombol rounded
+            
+            doc.setTextColor(255, 255, 255);
+            doc.setFont(undefined, 'bold');
+            doc.text("LIHAT LAMPIRAN", 105, 145, { align: 'center' });
+            
+            // Tambahkan link ke tombol
+            doc.link(70, 135, 70, 15, { url: 'NMPH.pdf' });
+            
+            // Simpan PDF
+            doc.save(`NMPH_${operatorName.replace(/\s+/g, '_')}.pdf`);
+        });
+    </script>
+    
+    <!-- Include jsPDF library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>

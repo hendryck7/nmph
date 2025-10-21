@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pencarian Rata-rata NMPH Operator CC</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #3498db, #2ecc71, #8e44ad);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            border-radius: 3px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 16px;
+        }
+        
+        .input-container {
+            position: relative;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background-color: #f8f9fa;
+        }
+        
+        input[type="text"]:focus {
+            border-color: #3498db;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+            outline: none;
+        }
+        
+        .autocomplete-items {
+            position: absolute;
+            border: 2px solid #e1e8ed;
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            z-index: 99;
+            width: 100%;
+            background-color: white;
+            max-height: 200px;
+            overflow-y: auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .autocomplete-items div {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid #f1f1f1;
+            transition: background-color 0.2s;
+        }
+        
+        .autocomplete-items div:last-child {
+            border-bottom: none;
+        }
+        
+        .autocomplete-items div:hover {
+            background-color: #f1f8ff;
+        }
+        
+        .result-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 25px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: none;
+        }
+        
+        .result-title {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 18px;
+        }
+        
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            text-align: center;
+        }
+        
+        .result-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .result-label {
+            font-weight: 600;
+            color: #7f8c8d;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .result-value {
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 20px;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 25px;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(52, 152, 219, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 22px;
+            }
+            
+            .result-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            input[type="text"] {
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Pencarian Rata-rata NMPH Operator CC</h1>
+        
+        <div class="form-group">
+            <label for="operator-search">Cari Nama Operator:</label>
+            <div class="input-container">
+                <input type="text" id="operator-search" placeholder="Ketik nama operator...">
+                <div id="autocomplete-list" class="autocomplete-items"></div>
+            </div>
+        </div>
+        
+        <div id="result-container" class="result-box">
+            <div class="result-title">Data NMPH Operator</div>
+            <div class="result-grid">
+                <div class="result-item">
+                    <div class="result-label">NMPH Juli</div>
+                    <div id="nmph-juli" class="result-value">-</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">NMPH Agustus</div>
+                    <div id="nmph-agustus" class="result-value">-</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">NMPH September</div>
+                    <div id="nmph-september" class="result-value">-</div>
+                </div>
+            </div>
+        </div>
+        
+        <button id="calculate-btn" class="btn" style="display: none;">Hitung Rata-rata</button>
+    </div>
+
+    <script>
+        // Data operator dari file Excel yang diupload
+        const operatorData = [
+            { name: "HENDRIK WIDYANTO", juli: 27.8, agustus: 27.67, september: 28.72 },
+            { name: "BAGUS HERMAWAN", juli: 25.18, agustus: 28.04, september: 28.98 },
+            { name: "ITAN RESMANA", juli: 23.63, agustus: 25.45, september: 27.98 },
+            { name: "ANTONIUS NATALI PUTRA", juli: 26.73, agustus: 29.21, september: 29.23 },
+            { name: "AJI SRIHERTANTO", juli: 26.55, agustus: 25.41, september: 25.73 },
+            { name: "YOYOK HARIYONO", juli: 25.37, agustus: 27.54, september: 27.05 },
+            { name: "SOFYAN EFENDI", juli: 28.58, agustus: 26.66, september: 26.94 },
+            { name: "WASITO", juli: 28.35, agustus: 29.34, september: 23.87 },
+            { name: "AGUS BASUKI", juli: 28.29, agustus: 22.51, september: 26.63 },
+            { name: "ANANG CAHYONO", juli: 23.84, agustus: 28.64, september: 23.43 },
+            { name: "PRIMAN BUDI", juli: 25.1, agustus: 24.07, september: 26.99 },
+            { name: "ABDUL ROZAK", juli: 24.55, agustus: 27.21, september: 25.36 },
+            { name: "YUDI WINARNO", juli: 24.99, agustus: 24.32, september: 26.64 },
+            { name: "DENNY SETIAWAN", juli: 27.76, agustus: 25.44, september: 29.11 },
+            { name: "ALWIDIYANTO", juli: 24.42, agustus: 26.9, september: 25.67 },
+            { name: "IWAN PARYONO", juli: 24.69, agustus: 28.89, september: 26.03 },
+            { name: "GUNAWAN", juli: 27.29, agustus: 25.26, september: 28.54 }
+        ];
+
+        // Elemen DOM
+        const searchInput = document.getElementById('operator-search');
+        const autocompleteList = document.getElementById('autocomplete-list');
+        const resultContainer = document.getElementById('result-container');
+        const nmphJuli = document.getElementById('nmph-juli');
+        const nmphAgustus = document.getElementById('nmph-agustus');
+        const nmphSeptember = document.getElementById('nmph-september');
+        const calculateBtn = document.getElementById('calculate-btn');
+
+        let selectedOperator = null;
+
+        // Fungsi autocomplete
+        searchInput.addEventListener('input', function() {
+            const input = this.value.toLowerCase();
+            autocompleteList.innerHTML = '';
+            
+            if (input.length < 2) {
+                resultContainer.style.display = 'none';
+                calculateBtn.style.display = 'none';
+                return;
+            }
+            
+            const matches = operatorData.filter(operator => 
+                operator.name.toLowerCase().includes(input)
+            );
+            
+            matches.forEach(operator => {
+                const item = document.createElement('div');
+                item.textContent = operator.name;
+                item.addEventListener('click', function() {
+                    searchInput.value = operator.name;
+                    autocompleteList.innerHTML = '';
+                    showOperatorData(operator);
+                });
+                autocompleteList.appendChild(item);
+            });
+        });
+
+        // Fungsi untuk menampilkan data operator
+        function showOperatorData(operator) {
+            selectedOperator = operator;
+            nmphJuli.textContent = operator.juli;
+            nmphAgustus.textContent = operator.agustus;
+            nmphSeptember.textContent = operator.september;
+            resultContainer.style.display = 'block';
+            calculateBtn.style.display = 'block';
+        }
+
+        // Fungsi untuk menghitung rata-rata dan menampilkan halaman output
+        calculateBtn.addEventListener('click', function() {
+            if (!selectedOperator) return;
+            
+            const average = (
+                selectedOperator.juli + 
+                selectedOperator.agustus + 
+                selectedOperator.september
+            ) / 3;
+            
+            // Simpan data untuk halaman output
+            sessionStorage.setItem('operatorName', selectedOperator.name);
+            sessionStorage.setItem('nmphJuli', selectedOperator.juli);
+            sessionStorage.setItem('nmphAgustus', selectedOperator.agustus);
+            sessionStorage.setItem('nmphSeptember', selectedOperator.september);
+            sessionStorage.setItem('average', average.toFixed(2));
+            
+            // Buka halaman output
+            window.open('output.html', '_blank');
+        });
+
+        // Tutup autocomplete ketika klik di luar
+        document.addEventListener('click', function(e) {
+            if (e.target !== searchInput) {
+                autocompleteList.innerHTML = '';
+            }
+        });
+    </script>
+</body>
+</html>
